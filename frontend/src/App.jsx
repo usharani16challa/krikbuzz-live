@@ -1,5 +1,5 @@
 import React,{useEffect,useState} from "react";
-const API=import.meta.env.VITE_API_URL||"http://localhost:8000";
+const API = import.meta.env.VITE_API_URL || "https://krikbuzz-live-backend-uqfc.onrender.com";
 export default function App(){
  const [score,setScore]=useState({runs:0,wickets:0,overs:"0.0",run_rate:0}),[balls,setBalls]=useState([]),[token,setToken]=useState(localStorage.token||""),[name,setName]=useState(""),[email,setEmail]=useState(""),[password,setPassword]=useState(""),[chat,setChat]=useState([]),[message,setMessage]=useState(""),[question,setQuestion]=useState(""),[answer,setAnswer]=useState(""),[leader,setLeader]=useState([]);
  const auth=async(path)=>{let r=await fetch(API+"/api/auth/"+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email,password,...(path==="signup"?{name}:{})})});let d=await r.json();if(!r.ok)throw Error(d.detail||"Authentication failed");setToken(d.token);localStorage.token=d.token};
